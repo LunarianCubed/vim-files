@@ -22,6 +22,7 @@ install_neovim() {
     backup "$dest_dir"
     echo "[INFO] Copying $src_dir -> $dest_dir"
     cp -r "$src_dir" "$dest_dir"
+    rm "$dest_dir/sync.sh"
 }
 
 install_vim() {
