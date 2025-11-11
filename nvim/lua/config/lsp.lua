@@ -1,0 +1,21 @@
+vim.diagnostic.config({
+  virtual_text = true,
+  update_in_insert = false,
+  underline = true,
+  severity_sort = true,
+  float = { border = "rounded" },
+})
+
+vim.lsp.config('clangd', {
+  cmd = {
+    'clangd',
+    '--clang-tidy',
+    '--background-index',
+    '--offset-encoding=utf-8',
+  },
+  root_markers = {
+  ".clangd", ".clang-tidy", ".clang-format", "compile_commands.json", 
+  "compile_flags.txt", "configure.ac", ".git" },
+  filetypes = {'c', 'cpp', 'objc', 'objcpp', 'cuda'},
+})
+vim.lsp.enable('clangd')
