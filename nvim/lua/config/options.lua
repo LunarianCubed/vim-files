@@ -14,10 +14,10 @@ opt.listchars = {
     eol = "$",
 }
 
-opt.tabstop = 2
+opt.tabstop = 4
 opt.expandtab = true
 opt.smarttab = true
-opt.shiftwidth = 2
+opt.shiftwidth = 4
 opt.termguicolors = true
 opt.scrolloff=25
 opt.cursorline = true
