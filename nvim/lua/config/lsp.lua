@@ -28,6 +28,8 @@ vim.lsp.config('pyright', {
     'setup.py',
     'setup.cfg',
     'requirements.txt',
+    'Pipfile', 
+    'pyrightconfig.json', 
     '.git',
   },
 
