@@ -19,3 +19,30 @@ vim.lsp.config('clangd', {
   filetypes = {'c', 'cpp', 'objc', 'objcpp', 'cuda'},
 })
 vim.lsp.enable('clangd')
+
+vim.lsp.config('pyright', {
+  cmd = { 'pyright-langserver', '--stdio' },
+
+  root_markers = {
+    'pyproject.toml',
+    'setup.py',
+    'setup.cfg',
+    'requirements.txt',
+    '.git',
+  },
+
+  filetypes = { 'python' },
+
+  settings = {
+    python = {
+      analysis = {
+        typeCheckingMode = "basic", -- "off" | "basic" | "strict"
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "workspace",
+      },
+    },
+  },
+})
+
+vim.lsp.enable('pyright')
