@@ -24,6 +24,8 @@ Use PowerShell with Git, MinGW-w64 (including libiconv), CMake 3.x, Ninja and Gi
 
 ## Editing
 
+Tokyo Night Storm uses its own background. Hybrid line numbers and mouse input are enabled. Markdown hides the end-of-line marker. Space ff and Space fg search from the nearest Git root of the current file, falling back to the working directory. Unnamed buffers use the working directory to locate the root. These shortcuts leave the working directory unchanged.
+
 Space is Leader. Use ff / fg / fb / fh / fr for files, text, buffers, help and recent files. Use e for Neo-tree. Markdown adds mp for local browser preview (including Mermaid), mr for inline rendering and mt for table editing. Use gd, gr, K and Space rn for LSP navigation, references, hover and rename. Place .marksman.toml or .git at the notebook root. Use gcc and gc for built-in commenting. :MtB version shows command output in a scratch window.
 
 C, Python, Java, HTML, JSON, YAML and Markdown have parser-based highlighting. Markdown also uses markdown_inline. C/C++, Python and Markdown language servers are enabled when present. Java highlighting works without a JDK language server. Desktop preview requires a browser. On a headless guest use inline rendering.

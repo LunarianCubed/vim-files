@@ -42,13 +42,6 @@ keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover" })
 keymap.set("n", "<leader>lf", function() vim.lsp.buf.format { async = true } end, { desc = "LSP Format" })
 keymap.set("n", "<leader>ls", vim.diagnostic.open_float, { desc = "Show diagnostics under cursor" })
 
-
--- Disable right-click
-keymap.set("", "<RightMouse>", "<Nop>")
-keymap.set("i", "<RightMouse>", "<Nop>")
-keymap.set("v", "<RightMouse>", "<Nop>")
-keymap.set("n", "<RightMouse>", "<Nop>")
-
 vim.keymap.set("n", "<leader><Tab>[", ":tabprevious<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader><Tab>]", ":tabnext<CR>", { noremap = true, silent = true })
 

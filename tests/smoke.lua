@@ -1,6 +1,8 @@
 local function check()
   assert(vim.fn.has("nvim-0.13") == 1)
   assert(vim.v.errmsg == "", vim.v.errmsg)
+  assert(vim.o.number and vim.o.relativenumber and vim.o.mouse == "a")
+  assert(vim.api.nvim_get_hl(0, { name = "Normal" }).bg, "theme background")
   local samples = {
     c = "int main(void) { return 0; }",
     python = "def run(): return 42",
@@ -15,6 +17,8 @@ local function check()
     local buf = vim.api.nvim_get_current_buf()
     vim.api.nvim_buf_set_lines(buf, 0, -1, false, { line })
     vim.bo.filetype = lang
+    local eol = vim.opt_local.listchars:get().eol
+    assert(eol == (lang ~= "markdown" and "$" or nil), "EOL marker: " .. lang)
     local parser = assert(vim.treesitter.get_parser(buf, lang))
     local root = parser:parse()[1]:root()
     assert(not root:has_error(), lang)
