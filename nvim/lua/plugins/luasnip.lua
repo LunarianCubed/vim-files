@@ -1,7 +1,5 @@
 return {
   "L3MON4D3/LuaSnip",
-  version = "v2.*", -- 使用 2.x 稳定版
-  build = "make install_jsregexp", -- 可选，仅用于某些正则特性
   dependencies = {
     "rafamadriz/friendly-snippets", -- ✅ 社区代码片段集
   },

@@ -1,54 +1,19 @@
-#!/bin/bash
-
-set -e
-
-usage(){
-    echo "Usage: $0 [nvim|vim]"
-}
-
-backup(){
-    local target=$1
-    if [ -e "$target" ]; then
-        local bak_target="${target}.bak"
-        echo "[INFO] $target exists, moving to $bak_target"
-        mv "$target" "$bak_target"
-    fi
-}
-
-install_neovim() {
-    local src_dir="./nvim"
-    local dest_dir="$HOME/.config/nvim"
-    mkdir -p "$HOME/.config/"
-    backup "$dest_dir"
-    echo "[INFO] Copying $src_dir -> $dest_dir"
-    cp -r "$src_dir" "$dest_dir"
-    rm "$dest_dir/sync.sh"
-}
-
-install_vim() {
-    local src_file="./vim/vimrc"
-    local dest_file="$HOME/.vimrc"
-
-    backup "$dest_file"
-    echo "[INFO] Copying $src_file -> $dest_file"
-    cp -r "$src_dir" "dest_dir"
-}
-
-if [[ $# -ne 1 ]]; then
-    usage
-    exit
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+for tool in git curl tar tree-sitter nvim rg; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
+done
+mkdir -p "$(dirname "$config")"
+if [[ ! "$config" -ef "$root/nvim" ]]; then
+  if [[ -e "$config" || -L "$config" ]]; then
+    backup="$config.bak.$(date +%Y%m%d-%H%M%S).$$"
+    mv -- "$config" "$backup"
+    echo "Backup: $backup"
+  fi
+  ln -s "$root/nvim" "$config"
 fi
-
-case "$1" in
-    nvim)  
-        install_neovim
-    ;;
-    vim) 
-        install_vim
-    ;;
-    *) 
-        usage
-    ;;
-esac
-
-echo "[DONE] Installation complete."
+nvim --headless '+Lazy! restore' +qa
+nvim --headless '+InstallParsers' +qa
+nvim --headless "+luafile $root/tests/smoke.lua"

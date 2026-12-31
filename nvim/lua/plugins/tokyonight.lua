@@ -4,7 +4,7 @@ return {
   priority = 1000,
   opts = {
     style = "storm",
-    transparent = false,
+    transparent = true,
   },
   config = function(_, opts)
     require("tokyonight").setup(opts)

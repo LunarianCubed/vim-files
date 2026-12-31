@@ -52,57 +52,30 @@ keymap.set("n", "<RightMouse>", "<Nop>")
 vim.keymap.set("n", "<leader><Tab>[", ":tabprevious<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader><Tab>]", ":tabnext<CR>", { noremap = true, silent = true })
 
+keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
 
---Open message in a buffer <ReadOnly> <NoFile>
-vim.api.nvim_create_user_command("MessagesToBuffer", function(opts)
-    local command = opts.args
-    if command =="" then
-        vim.notify("Usage: :MtB Command", vim.log.levels.WARN)
-        return
-    end
-
-  local ok, output = pcall(vim.api.nvim_exec, command, true)
+local function messages(opts)
+  local ok, result = pcall(vim.api.nvim_exec2, opts.args, { output = true })
   if not ok then
-    vim.notify("Error running command: " .. command, vim.log.levels.ERROR)
+    vim.notify(result, vim.log.levels.ERROR)
     return
   end
-
-  local lines = vim.split(output, "\n")
-  local width = math.max(60, math.floor(vim.o.columns * 0.7))
-  local height = math.min(#lines + 2, math.floor(vim.o.lines * 0.6))
-  local row = math.floor((vim.o.lines - height) / 2)
-  local col = math.floor((vim.o.columns - width) / 2)
-
-
-  local buf = vim.apt.nvim_get_current_buf()
-  vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(output, "\n"))
-  vim.bo[buf].buftype = "nofile"
+  local lines = vim.split(result.output, "\n")
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
   vim.bo[buf].bufhidden = "wipe"
-  vim.bo[buf].swapfile = false
   vim.bo[buf].modifiable = false
-  vim.bo[buf].readonly = true
-
+  local width = math.max(1, math.floor(vim.o.columns * 0.7))
+  local height = math.max(1, math.min(#lines, math.floor(vim.o.lines * 0.6)))
   vim.api.nvim_open_win(buf, true, {
-        relative = "editor",
-        width = width,
-        height = height,
-        row = row,
-        col = col,
-        style = "minimall",
-        border = "rounded",
-        title = "Output: " .. command,
-        title_pos = "center",
-    })
-end, {
-  nargs = "+",
-  complete = "command",
-  desc = "Run command and show output in a new buffer",
-})
+    relative = "editor", style = "minimal", border = "rounded",
+    width = width, height = height, title = opts.args,
+    row = math.floor((vim.o.lines - height) / 2),
+    col = math.floor((vim.o.columns - width) / 2),
+  })
+  keymap.set("n", "q", "<cmd>close<cr>", { buf = buf })
+end
 
-vim.api.nvim_create_user_command("MtB", function(opts)
-    vim.cmd("MessagesToBuffer " .. opts.args)
-end, {
-        nargs = "+",
-        complete = "command",
-        desc = "Alias for MessagesToBuffer"
-    })
+for _, name in ipairs({ "MessagesToBuffer", "MtB" }) do
+  vim.api.nvim_create_user_command(name, messages, { nargs = "+", complete = "command" })
+end

@@ -11,14 +11,12 @@ vim.lsp.config('clangd', {
     'clangd',
     '--clang-tidy',
     '--background-index',
-    '--offset-encoding=utf-8',
   },
   root_markers = {
-  ".clangd", ".clang-tidy", ".clang-format", "compile_commands.json", 
+  ".clangd", ".clang-tidy", ".clang-format", "compile_commands.json",
   "compile_flags.txt", "configure.ac", ".git" },
   filetypes = {'c', 'cpp', 'objc', 'objcpp', 'cuda'},
 })
-vim.lsp.enable('clangd')
 
 vim.lsp.config('pyright', {
   cmd = { 'pyright-langserver', '--stdio' },
@@ -28,8 +26,8 @@ vim.lsp.config('pyright', {
     'setup.py',
     'setup.cfg',
     'requirements.txt',
-    'Pipfile', 
-    'pyrightconfig.json', 
+    'Pipfile',
+    'pyrightconfig.json',
     '.git',
   },
 
@@ -47,4 +45,14 @@ vim.lsp.config('pyright', {
   },
 })
 
-vim.lsp.enable('pyright')
+vim.lsp.config("marksman", {
+  cmd = { "marksman", "server" },
+  filetypes = { "markdown" },
+  root_markers = { ".marksman.toml", ".git" },
+})
+
+for _, name in ipairs({ "clangd", "pyright", "marksman" }) do
+  if vim.fn.executable(vim.lsp.config[name].cmd[1]) == 1 then
+    vim.lsp.enable(name)
+  end
+end

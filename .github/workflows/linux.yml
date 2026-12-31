@@ -1,0 +1,33 @@
+name: Neovim Release smoke test
+on:
+  push:
+    branches: [main, feat/neovim-modernization]
+    paths: ['nvim/**', 'tests/**', 'install.sh', 'build-linux.sh', '.github/workflows/linux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build and search tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ninja-build gettext cmake curl build-essential ripgrep fd-find
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL --retry 3 https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.3/tree-sitter-linux-x64.gz -o ts.gz
+          echo '7e2749220beb2aa6cfdde777b71539bd6dfbbcaf6ad5ecf5c2fe19eeeabb2c6e  ts.gz' | sha256sum -c -
+          gzip -dc ts.gz > "$HOME/.local/bin/tree-sitter"
+          chmod +x "$HOME/.local/bin/tree-sitter"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build Neovim from source
+        run: bash build-linux.sh
+      - name: Load locked plugins and verify highlighting and mappings
+        run: |
+          bash install.sh
+          test -x "$HOME/.local/share/nvim/lazy/markdown-preview.nvim/app/bin/markdown-preview-linux"
+          git diff --exit-code nvim/lazy-lock.json
