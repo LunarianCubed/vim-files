@@ -1,5 +1,7 @@
 # Neovim • Linux / Windows
 
+**[中文速查表](NEOVIM-ZH.md)** · [Markdown 笔记](NEOVIM-ZH.md#markdown-笔记) · [项目搜索](NEOVIM-ZH.md#项目搜索) · [插件与排错](NEOVIM-ZH.md#插件与排错)
+
 One Lua configuration for Neovim 0.13.0 (Release). The last Vim configuration is in commit `9c1038f`. Only Neovim is maintained.
 
 ## Linux (including VMware guests)
